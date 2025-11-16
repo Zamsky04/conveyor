@@ -2,14 +2,20 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class PortofolioImage extends Model
 {
+    use HasFactory;
+
+    protected $table = 'portofolio_images';
+
     protected $fillable = ['portofolio_id', 'image_path'];
 
+    // === RELATION ===
     public function portofolio()
     {
-        return $this->belongsTo(Portofolio::class);
+        return $this->belongsTo(Portofolio::class, 'portofolio_id');
     }
 }
